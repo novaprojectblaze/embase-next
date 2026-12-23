@@ -2808,7 +2808,7 @@ export function DashboardClient({
             </div>
           )}
         
-      {user?.role === "ADMIN" && <AdminAccountsManager />}
+      <AdminAccountsManager />
     </main>
       </div>
 
