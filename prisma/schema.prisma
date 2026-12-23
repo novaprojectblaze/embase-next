@@ -198,3 +198,17 @@ model QueryMessage {
   sender           User     @relation("QuerySender", fields: [senderId], references: [id], onDelete: Cascade)
   recipient        User?    @relation("QueryRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
 }
+model OtpVerification {
+  id          String    @id @default(cuid())
+  target      String
+  channel     String
+  codeHash    String
+  expiresAt   DateTime
+  attempts    Int       @default(0)
+  verifiedAt  DateTime?
+  consumedAt  DateTime?
+  providerRef String?
+  createdAt   DateTime  @default(now())
+
+  @@index([target, channel])
+}
