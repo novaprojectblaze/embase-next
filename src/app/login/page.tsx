@@ -278,34 +278,7 @@ export default function LoginPage() {
                 
       <div className="my-3 space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs text-slate-800">
         
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold">Phone OTP</span>
-          <button
-            type="button"
-            onClick={() => {
-              const el = document.querySelector('input[type="tel"]') as HTMLInputElement | null;
-            }}
-            className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
-          >
-            {__phoneOtpSent ? "Resend Phone OTP" : "Send Phone OTP"}
-          </button>
-          <input
-            type="text"
-            maxLength={6}
-            value={__phoneOtp}
-            placeholder="Phone OTP"
-            className="w-24 rounded border border-slate-300 bg-white px-2 py-1"
-          />
-          <button
-            type="button"
-            onClick={() => {
-              const el = document.querySelector('input[type="tel"]') as HTMLInputElement | null;
-            }}
-            className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
-          >
-            {__phoneVerified ? "Phone Verified" : "Verify Phone OTP"}
-          </button>
-        </div>
+        
       </div>
 <button
                   type="submit"
