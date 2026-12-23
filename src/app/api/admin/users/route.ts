@@ -73,7 +73,7 @@ export async function DELETE(req: NextRequest) {
 
     await prisma.$transaction(async (tx) => {
 
-        await tx.user.delete({ where: { id: targetId } });
+        await tx.user.delete({ where: { id: userId } });
       });
 
     return NextResponse.json({ deleted: true, id: userId, email: target.email });
