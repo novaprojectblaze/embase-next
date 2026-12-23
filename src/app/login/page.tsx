@@ -276,10 +276,7 @@ export default function LoginPage() {
                 </div>
 
                 
-      <div className="my-3 space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs text-slate-800">
-        
-        
-      </div>
+      
 <button
                   type="submit"
                   disabled={loading}

@@ -4,15 +4,12 @@ import React, { useState } from "react";
 
 type Channel = "EMAIL" | "PHONE";
 
-export default function SignupOtpForm() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState<"STUDENT" | "FACULTY">("STUDENT");
   const [password, setPassword] = useState("");
 
-  const [emailOtp, setEmailOtp] = useState("");
-  const [phoneOtp, setPhoneOtp] = useState("");
 
   const [emailSent, setEmailSent] = useState(false);
   const [phoneSent, setPhoneSent] = useState(false);
@@ -23,49 +20,39 @@ export default function SignupOtpForm() {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  async function sendOtp(channel: Channel) {
     setError(null);
     setMessage(null);
     const value = channel === "EMAIL" ? email : phone;
     setBusyAction(`send-${channel}`);
     try {
-      const res = await fetch("/api/auth/send-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ channel, value }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to send OTP");
       if (channel === "EMAIL") {
         setEmailSent(true);
         setEmailVerified(false);
-        setMessage("Gmail OTP sent. Check your inbox or spam folder.");
       } else {
         setPhoneSent(true);
         setPhoneVerified(false);
-        setMessage("Fast2SMS OTP sent to your phone.");
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Failed to send OTP");
     } finally {
       setBusyAction(null);
     }
   }
 
-  async function verifyOtp(channel: Channel) {
     setError(null);
     setMessage(null);
     const value = channel === "EMAIL" ? email : phone;
-    const code = channel === "EMAIL" ? emailOtp : phoneOtp;
     setBusyAction(`verify-${channel}`);
     try {
-      const res = await fetch("/api/auth/verify-otp", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ channel, value, code }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "OTP verification failed");
       if (channel === "EMAIL") {
         setEmailVerified(true);
         setMessage("Gmail verified.");
@@ -74,7 +61,6 @@ export default function SignupOtpForm() {
         setMessage("Phone number verified.");
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "OTP verification failed");
     } finally {
       setBusyAction(null);
     }
@@ -85,7 +71,6 @@ export default function SignupOtpForm() {
     setError(null);
     setMessage(null);
     if (!emailVerified || !phoneVerified) {
-      setError("Verify both Gmail OTP and Phone OTP before creating an account.");
       return;
     }
     setBusyAction("signup");
@@ -143,10 +128,8 @@ export default function SignupOtpForm() {
           <button
             type="button"
             disabled={busyAction !== null}
-            onClick={() => sendOtp("EMAIL")}
             className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            {emailSent ? "Resend" : "Send OTP"}
           </button>
         </div>
         {emailSent && !emailVerified && (
@@ -154,15 +137,11 @@ export default function SignupOtpForm() {
             <input
               type="text"
               maxLength={6}
-              value={emailOtp}
-              onChange={(e) => setEmailOtp(e.target.value)}
-              placeholder="6-digit Gmail OTP"
               className="flex-1 rounded-lg border border-slate-300 dark:border-slate-500/40 bg-white dark:bg-[#1f2430] px-3 py-2 text-sm"
             />
             <button
               type="button"
               disabled={busyAction !== null}
-              onClick={() => verifyOtp("EMAIL")}
               className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               Verify
@@ -171,7 +150,6 @@ export default function SignupOtpForm() {
         )}
         {emailVerified && (
           <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            Gmail OTP verified
           </p>
         )}
       </div>
@@ -196,10 +174,8 @@ export default function SignupOtpForm() {
           <button
             type="button"
             disabled={busyAction !== null}
-            onClick={() => sendOtp("PHONE")}
             className="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
-            {phoneSent ? "Resend" : "Send OTP"}
           </button>
         </div>
         {phoneSent && !phoneVerified && (
@@ -207,15 +183,11 @@ export default function SignupOtpForm() {
             <input
               type="text"
               maxLength={6}
-              value={phoneOtp}
-              onChange={(e) => setPhoneOtp(e.target.value)}
-              placeholder="6-digit Phone OTP"
               className="flex-1 rounded-lg border border-slate-300 dark:border-slate-500/40 bg-white dark:bg-[#1f2430] px-3 py-2 text-sm"
             />
             <button
               type="button"
               disabled={busyAction !== null}
-              onClick={() => verifyOtp("PHONE")}
               className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
             >
               Verify
@@ -224,7 +196,6 @@ export default function SignupOtpForm() {
         )}
         {phoneVerified && (
           <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            Phone OTP verified
           </p>
         )}
       </div>
