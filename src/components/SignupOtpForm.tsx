@@ -130,6 +130,14 @@ export default function SignupOtpForm() {
             required
             value={email}
             onChange={(e) =>
+
+ {
+              setEmail(e.target.value);
+              setEmailVerified(false);
+            }}
+            placeholder="you@gmail.com"
+            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-500/40 bg-white dark:bg-[#1f2430] px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+          />
 {/* INLINE_EMAIL_OTP_BAR */}
 <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50/70 p-2 text-xs text-slate-900">
   <button
@@ -176,13 +184,7 @@ export default function SignupOtpForm() {
     Verify Email
   </button>
 </div>
- {
-              setEmail(e.target.value);
-              setEmailVerified(false);
-            }}
-            placeholder="you@gmail.com"
-            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-500/40 bg-white dark:bg-[#1f2430] px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
-          />
+
           <button
             type="button"
             disabled={busyAction !== null}
@@ -226,6 +228,14 @@ export default function SignupOtpForm() {
             required
             value={phone}
             onChange={(e) =>
+
+ {
+              setPhone(e.target.value);
+              setPhoneVerified(false);
+            }}
+            placeholder="10-digit Indian mobile"
+            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-500/40 bg-white dark:bg-[#1f2430] px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
+          />
 {/* INLINE_PHONE_OTP_BAR */}
 <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50/70 p-2 text-xs text-slate-900">
   <button
@@ -272,13 +282,7 @@ export default function SignupOtpForm() {
     Verify Phone
   </button>
 </div>
- {
-              setPhone(e.target.value);
-              setPhoneVerified(false);
-            }}
-            placeholder="10-digit Indian mobile"
-            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-500/40 bg-white dark:bg-[#1f2430] px-3 py-2 text-sm text-slate-900 dark:text-slate-100"
-          />
+
           <button
             type="button"
             disabled={busyAction !== null}
