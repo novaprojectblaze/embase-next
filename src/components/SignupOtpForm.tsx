@@ -252,7 +252,99 @@ export default function SignupOtpForm() {
         </p>
       )}
 
-      <button
+      
+{/* DUAL_OTP_VERIFY_CONTROLS */}
+<div className="my-3 space-y-2.5 rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900">
+  <div className="flex flex-wrap items-center gap-2">
+    <span className="min-w-[84px] font-semibold">Gmail OTP</span>
+    <button
+      type="button"
+      onClick={async () => {
+        const email = (document.querySelector('input[type="email"]') as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "EMAIL", value: email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Gmail OTP sent." : (data.error || "Failed to send Gmail OTP"));
+      }}
+      className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Send Email OTP
+    </button>
+    <input
+      id="edutrack-email-otp"
+      type="text"
+      maxLength={6}
+      placeholder="6-digit code"
+      className="w-28 rounded border border-slate-300 bg-white px-2 py-1 text-slate-900"
+    />
+    <button
+      type="button"
+      onClick={async () => {
+        const email = (document.querySelector('input[type="email"]') as HTMLInputElement | null)?.value || "";
+        const code = (document.getElementById("edutrack-email-otp") as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "EMAIL", value: email, code }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Gmail verified." : (data.error || "Email OTP verification failed"));
+      }}
+      className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Verify Email
+    </button>
+  </div>
+
+  <div className="flex flex-wrap items-center gap-2">
+    <span className="min-w-[84px] font-semibold">Phone OTP</span>
+    <button
+      type="button"
+      onClick={async () => {
+        const phone = (document.querySelector('input[type="tel"]') as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "PHONE", value: phone }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Phone OTP sent." : (data.error || "Failed to send Phone OTP"));
+      }}
+      className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Send Phone OTP
+    </button>
+    <input
+      id="edutrack-phone-otp"
+      type="text"
+      maxLength={6}
+      placeholder="6-digit code"
+      className="w-28 rounded border border-slate-300 bg-white px-2 py-1 text-slate-900"
+    />
+    <button
+      type="button"
+      onClick={async () => {
+        const phone = (document.querySelector('input[type="tel"]') as HTMLInputElement | null)?.value || "";
+        const code = (document.getElementById("edutrack-phone-otp") as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "PHONE", value: phone, code }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Phone verified." : (data.error || "Phone OTP verification failed"));
+      }}
+      className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Verify Phone
+    </button>
+  </div>
+</div>
+
+<button
         type="submit"
         disabled={!emailVerified || !phoneVerified || busyAction !== null}
         className="w-full rounded-lg bg-slate-900 dark:bg-indigo-600 py-2.5 text-sm font-semibold text-white disabled:opacity-40"

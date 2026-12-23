@@ -39,6 +39,57 @@ const CAMPUS_STOCK_IMAGES = [
 ];
 
 export default function LoginPage() {
+
+  const [__emailOtp, set__EmailOtp] = useState("");
+  const [__phoneOtp, set__PhoneOtp] = useState("");
+  const [__emailOtpSent, set__EmailOtpSent] = useState(false);
+  const [__phoneOtpSent, set__PhoneOtpSent] = useState(false);
+  const [__emailVerified, set__EmailVerified] = useState(false);
+  const [__phoneVerified, set__PhoneVerified] = useState(false);
+  const [__otpMsg, set__OtpMsg] = useState<string | null>(null);
+  const [__otpBusy, set__OtpBusy] = useState(false);
+
+  async function __sendOtp(channel: "EMAIL" | "PHONE", value: string) {
+    set__OtpBusy(true);
+    set__OtpMsg(null);
+    try {
+      const res = await fetch("/api/auth/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel, value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Failed to send OTP");
+      if (channel === "EMAIL") set__EmailOtpSent(true);
+      else set__PhoneOtpSent(true);
+      set__OtpMsg(channel === "EMAIL" ? "Gmail OTP sent." : "Fast2SMS OTP sent.");
+    } catch (e: unknown) {
+      set__OtpMsg(e instanceof Error ? e.message : "OTP send error");
+    } finally {
+      set__OtpBusy(false);
+    }
+  }
+
+  async function __verifyOtp(channel: "EMAIL" | "PHONE", value: string, code: string) {
+    set__OtpBusy(true);
+    set__OtpMsg(null);
+    try {
+      const res = await fetch("/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel, value, code }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "OTP verification failed");
+      if (channel === "EMAIL") set__EmailVerified(true);
+      else set__PhoneVerified(true);
+      set__OtpMsg(channel === "EMAIL" ? "Gmail verified." : "Phone verified.");
+    } catch (e: unknown) {
+      set__OtpMsg(e instanceof Error ? e.message : "OTP verify error");
+    } finally {
+      set__OtpBusy(false);
+    }
+  }
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
 
@@ -198,7 +249,99 @@ export default function LoginPage() {
               <LogIn className="h-3.5 w-3.5" />
               Sign In
             </button>
-            <button
+            
+{/* DUAL_OTP_VERIFY_CONTROLS */}
+<div className="my-3 space-y-2.5 rounded-xl border border-slate-300 bg-slate-50 p-3 text-xs text-slate-900">
+  <div className="flex flex-wrap items-center gap-2">
+    <span className="min-w-[84px] font-semibold">Gmail OTP</span>
+    <button
+      type="button"
+      onClick={async () => {
+        const email = (document.querySelector('input[type="email"]') as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "EMAIL", value: email }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Gmail OTP sent." : (data.error || "Failed to send Gmail OTP"));
+      }}
+      className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Send Email OTP
+    </button>
+    <input
+      id="edutrack-email-otp"
+      type="text"
+      maxLength={6}
+      placeholder="6-digit code"
+      className="w-28 rounded border border-slate-300 bg-white px-2 py-1 text-slate-900"
+    />
+    <button
+      type="button"
+      onClick={async () => {
+        const email = (document.querySelector('input[type="email"]') as HTMLInputElement | null)?.value || "";
+        const code = (document.getElementById("edutrack-email-otp") as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "EMAIL", value: email, code }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Gmail verified." : (data.error || "Email OTP verification failed"));
+      }}
+      className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Verify Email
+    </button>
+  </div>
+
+  <div className="flex flex-wrap items-center gap-2">
+    <span className="min-w-[84px] font-semibold">Phone OTP</span>
+    <button
+      type="button"
+      onClick={async () => {
+        const phone = (document.querySelector('input[type="tel"]') as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "PHONE", value: phone }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Phone OTP sent." : (data.error || "Failed to send Phone OTP"));
+      }}
+      className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Send Phone OTP
+    </button>
+    <input
+      id="edutrack-phone-otp"
+      type="text"
+      maxLength={6}
+      placeholder="6-digit code"
+      className="w-28 rounded border border-slate-300 bg-white px-2 py-1 text-slate-900"
+    />
+    <button
+      type="button"
+      onClick={async () => {
+        const phone = (document.querySelector('input[type="tel"]') as HTMLInputElement | null)?.value || "";
+        const code = (document.getElementById("edutrack-phone-otp") as HTMLInputElement | null)?.value || "";
+        const res = await fetch("/api/auth/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ channel: "PHONE", value: phone, code }),
+        });
+        const data = await res.json().catch(() => ({}));
+        alert(res.ok ? "Phone verified." : (data.error || "Phone OTP verification failed"));
+      }}
+      className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white"
+    >
+      Verify Phone
+    </button>
+  </div>
+</div>
+
+<button
               type="button"
               onClick={() => {
                 setMode("signup");
@@ -269,7 +412,77 @@ export default function LoginPage() {
                   </div>
                 </div>
 
-                <button
+                
+      <div className="my-3 space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs text-slate-800">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-semibold">Gmail OTP</span>
+          <button
+            type="button"
+            disabled={__otpBusy}
+            onClick={() => {
+              const el = document.querySelector('input[type="email"]') as HTMLInputElement | null;
+              __sendOtp("EMAIL", el?.value || "");
+            }}
+            className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
+          >
+            {__emailOtpSent ? "Resend Email OTP" : "Send Email OTP"}
+          </button>
+          <input
+            type="text"
+            maxLength={6}
+            value={__emailOtp}
+            onChange={(e) => set__EmailOtp(e.target.value)}
+            placeholder="Email OTP"
+            className="w-24 rounded border border-slate-300 bg-white px-2 py-1"
+          />
+          <button
+            type="button"
+            disabled={__otpBusy}
+            onClick={() => {
+              const el = document.querySelector('input[type="email"]') as HTMLInputElement | null;
+              __verifyOtp("EMAIL", el?.value || "", __emailOtp);
+            }}
+            className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
+          >
+            {__emailVerified ? "Email Verified" : "Verify Email OTP"}
+          </button>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="font-semibold">Phone OTP</span>
+          <button
+            type="button"
+            disabled={__otpBusy}
+            onClick={() => {
+              const el = document.querySelector('input[type="tel"]') as HTMLInputElement | null;
+              __sendOtp("PHONE", el?.value || "");
+            }}
+            className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
+          >
+            {__phoneOtpSent ? "Resend Phone OTP" : "Send Phone OTP"}
+          </button>
+          <input
+            type="text"
+            maxLength={6}
+            value={__phoneOtp}
+            onChange={(e) => set__PhoneOtp(e.target.value)}
+            placeholder="Phone OTP"
+            className="w-24 rounded border border-slate-300 bg-white px-2 py-1"
+          />
+          <button
+            type="button"
+            disabled={__otpBusy}
+            onClick={() => {
+              const el = document.querySelector('input[type="tel"]') as HTMLInputElement | null;
+              __verifyOtp("PHONE", el?.value || "", __phoneOtp);
+            }}
+            className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
+          >
+            {__phoneVerified ? "Phone Verified" : "Verify Phone OTP"}
+          </button>
+        </div>
+        {__otpMsg && <p className="font-medium text-slate-700">{__otpMsg}</p>}
+      </div>
+<button
                   type="submit"
                   disabled={loading}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium py-2.5 cursor-pointer"
