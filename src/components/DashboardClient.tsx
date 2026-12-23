@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { LogoutButton } from "@/components/LogoutButton";
 import { EduTrackLogo } from "@/components/EduTrackLogo";
 import {
+import AdminAccountsManager from "@/components/AdminAccountsManager";
   buildDepartmentTimetable,
   resolveDepartmentCourses,
 } from "@/lib/department-curriculum";
@@ -2806,7 +2807,9 @@ export function DashboardClient({
               </div>
             </div>
           )}
-        </main>
+        
+      {role === "ADMIN" && <AdminAccountsManager />}
+    </main>
       </div>
 
       {receiptPreviewUrl && (
