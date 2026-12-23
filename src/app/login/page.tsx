@@ -277,47 +277,13 @@ export default function LoginPage() {
 
                 
       <div className="my-3 space-y-2 rounded-xl border border-indigo-200 bg-indigo-50/60 p-3 text-xs text-slate-800">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-semibold">Gmail OTP</span>
-          <button
-            type="button"
-            disabled={__otpBusy}
-            onClick={() => {
-              const el = document.querySelector('input[type="email"]') as HTMLInputElement | null;
-              __sendOtp("EMAIL", el?.value || "");
-            }}
-            className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
-          >
-            {__emailOtpSent ? "Resend Email OTP" : "Send Email OTP"}
-          </button>
-          <input
-            type="text"
-            maxLength={6}
-            value={__emailOtp}
-            onChange={(e) => set__EmailOtp(e.target.value)}
-            placeholder="Email OTP"
-            className="w-24 rounded border border-slate-300 bg-white px-2 py-1"
-          />
-          <button
-            type="button"
-            disabled={__otpBusy}
-            onClick={() => {
-              const el = document.querySelector('input[type="email"]') as HTMLInputElement | null;
-              __verifyOtp("EMAIL", el?.value || "", __emailOtp);
-            }}
-            className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
-          >
-            {__emailVerified ? "Email Verified" : "Verify Email OTP"}
-          </button>
-        </div>
+        
         <div className="flex flex-wrap items-center gap-2">
           <span className="font-semibold">Phone OTP</span>
           <button
             type="button"
-            disabled={__otpBusy}
             onClick={() => {
               const el = document.querySelector('input[type="tel"]') as HTMLInputElement | null;
-              __sendOtp("PHONE", el?.value || "");
             }}
             className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
           >
@@ -327,23 +293,19 @@ export default function LoginPage() {
             type="text"
             maxLength={6}
             value={__phoneOtp}
-            onChange={(e) => set__PhoneOtp(e.target.value)}
             placeholder="Phone OTP"
             className="w-24 rounded border border-slate-300 bg-white px-2 py-1"
           />
           <button
             type="button"
-            disabled={__otpBusy}
             onClick={() => {
               const el = document.querySelector('input[type="tel"]') as HTMLInputElement | null;
-              __verifyOtp("PHONE", el?.value || "", __phoneOtp);
             }}
             className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white disabled:opacity-50"
           >
             {__phoneVerified ? "Phone Verified" : "Verify Phone OTP"}
           </button>
         </div>
-        {__otpMsg && <p className="font-medium text-slate-700">{__otpMsg}</p>}
       </div>
 <button
                   type="submit"
