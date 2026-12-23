@@ -129,7 +129,54 @@ export default function SignupOtpForm() {
             type="email"
             required
             value={email}
-            onChange={(e) => {
+            onChange={(e) =>
+{/* INLINE_EMAIL_OTP_BAR */}
+<div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50/70 p-2 text-xs text-slate-900">
+  <button
+    type="button"
+    onClick={async () => {
+      const el = document.querySelector('input[type="email"]');
+      const value = el && "value" in el ? el.value : "";
+      const res = await fetch("/api/auth/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel: "EMAIL", value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      alert(res.ok ? "Gmail OTP sent." : (data.error || "Failed to send Gmail OTP"));
+    }}
+    className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white hover:bg-indigo-700"
+  >
+    Send Email OTP
+  </button>
+  <input
+    id="edutrack-inline-email-otp"
+    type="text"
+    maxLength={6}
+    placeholder="Email OTP"
+    className="w-24 rounded border border-slate-300 bg-white px-2 py-1 text-slate-900"
+  />
+  <button
+    type="button"
+    onClick={async () => {
+      const el = document.querySelector('input[type="email"]');
+      const value = el && "value" in el ? el.value : "";
+      const codeEl = document.getElementById("edutrack-inline-email-otp");
+      const code = codeEl && "value" in codeEl ? codeEl.value : "";
+      const res = await fetch("/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel: "EMAIL", value, code }),
+      });
+      const data = await res.json().catch(() => ({}));
+      alert(res.ok ? "Gmail OTP verified." : (data.error || "Email OTP verification failed"));
+    }}
+    className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-700"
+  >
+    Verify Email
+  </button>
+</div>
+ {
               setEmail(e.target.value);
               setEmailVerified(false);
             }}
@@ -178,7 +225,54 @@ export default function SignupOtpForm() {
             type="tel"
             required
             value={phone}
-            onChange={(e) => {
+            onChange={(e) =>
+{/* INLINE_PHONE_OTP_BAR */}
+<div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50/70 p-2 text-xs text-slate-900">
+  <button
+    type="button"
+    onClick={async () => {
+      const el = document.querySelector('input[type="tel"]');
+      const value = el && "value" in el ? el.value : "";
+      const res = await fetch("/api/auth/send-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel: "PHONE", value }),
+      });
+      const data = await res.json().catch(() => ({}));
+      alert(res.ok ? "Phone OTP sent." : (data.error || "Failed to send Phone OTP"));
+    }}
+    className="rounded bg-indigo-600 px-2.5 py-1 font-semibold text-white hover:bg-indigo-700"
+  >
+    Send Phone OTP
+  </button>
+  <input
+    id="edutrack-inline-phone-otp"
+    type="text"
+    maxLength={6}
+    placeholder="Phone OTP"
+    className="w-24 rounded border border-slate-300 bg-white px-2 py-1 text-slate-900"
+  />
+  <button
+    type="button"
+    onClick={async () => {
+      const el = document.querySelector('input[type="tel"]');
+      const value = el && "value" in el ? el.value : "";
+      const codeEl = document.getElementById("edutrack-inline-phone-otp");
+      const code = codeEl && "value" in codeEl ? codeEl.value : "";
+      const res = await fetch("/api/auth/verify-otp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ channel: "PHONE", value, code }),
+      });
+      const data = await res.json().catch(() => ({}));
+      alert(res.ok ? "Phone OTP verified." : (data.error || "Phone OTP verification failed"));
+    }}
+    className="rounded bg-emerald-600 px-2.5 py-1 font-semibold text-white hover:bg-emerald-700"
+  >
+    Verify Phone
+  </button>
+</div>
+ {
               setPhone(e.target.value);
               setPhoneVerified(false);
             }}
