@@ -1,0 +1,455 @@
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "tailwindcss";
+
+@keyframes tabEnterOverview {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tabEnterSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabEnterSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tabEnterDrop {
+  from {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes tabEnterPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tabEnterGlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes attendanceFill {
+  from {
+    width: 0%;
+  }
+}
+
+.animate-tab-overview {
+  animation: tabEnterOverview 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-slide-left {
+  animation: tabEnterSlideLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-slide-right {
+  animation: tabEnterSlideRight 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-drop {
+  animation: tabEnterDrop 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-pop {
+  animation: tabEnterPop 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-tab-glide-up {
+  animation: tabEnterGlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-attendance-bar {
+  animation: attendanceFill 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@theme inline {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+/* EduTrack Fast GPU-Only Motion */
+@layer base {
+  button,
+  a,
+  [role="tab"],
+  [role="button"],
+  select {
+    transition: transform 100ms ease-out, background-color 110ms ease, border-color 110ms ease, color 110ms ease, opacity 110ms ease;
+  }
+
+  button:not(:disabled):active,
+  a:active,
+  [role="tab"]:active,
+  [role="button"]:active {
+    transform: scale(0.98);
+  }
+}
+
+@keyframes edutrackMenuFast {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.edutrack-menu-panel {
+  transform-origin: top right;
+  animation: edutrackMenuFast 120ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.edutrack-menu-item {
+  transition: background-color 90ms ease, color 90ms ease;
+}
+
+.edutrack-tactile {
+  transition: transform 100ms ease-out, background-color 110ms ease, border-color 110ms ease, box-shadow 110ms ease;
+}
+
+.edutrack-tactile:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edutrack-menu-panel,
+  .edutrack-menu-item,
+  .edutrack-tactile {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* EduTrack iOS Frosted Glass */
+@layer components {
+  .ios-glass-block {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.22) 100%
+    );
+    -webkit-backdrop-filter: blur(26px) saturate(190%);
+    backdrop-filter: blur(26px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 18px 40px -16px rgba(15, 23, 42, 0.22),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .ios-glass-subtle {
+    background: rgba(255, 255, 255, 0.34);
+    -webkit-backdrop-filter: blur(20px) saturate(175%);
+    backdrop-filter: blur(20px) saturate(175%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .ios-kpi-indigo {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.62), rgba(37, 99, 235, 0.56));
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+  }
+
+  .ios-kpi-emerald {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.62), rgba(13, 148, 136, 0.56));
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+  }
+
+  .ios-kpi-pink {
+    background: linear-gradient(135deg, rgba(217, 70, 239, 0.62), rgba(219, 39, 119, 0.56));
+    -webkit-backdrop-filter: blur(22px) saturate(185%);
+    backdrop-filter: blur(22px) saturate(185%);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+  }
+}
+
+/* EduTrack Stylish Motion & Print */
+@keyframes edutrackBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes edutrackDrawerSlideIn {
+  from { transform: translate3d(-100%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes edutrackCardStagger {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes edutrackKpiPulse {
+  0% { transform: scale(0.985); filter: brightness(1.08); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+@layer components {
+  .edutrack-backdrop-in {
+    animation: edutrackBackdropIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: opacity;
+  }
+
+  .edutrack-drawer-slide {
+    animation: edutrackDrawerSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform;
+  }
+
+  .edutrack-glass-sheen {
+    position: relative;
+    overflow: hidden;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  }
+
+  .edutrack-glass-sheen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0.38) 50%,
+      rgba(255, 255, 255, 0) 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .edutrack-glass-sheen:hover {
+    transform: translateY(-2px);
+  }
+
+  .edutrack-glass-sheen:hover::before {
+    transform: translateX(120%);
+  }
+
+  .edutrack-stagger-item {
+    animation: edutrackCardStagger 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    will-change: transform, opacity;
+  }
+
+  .edutrack-kpi-pulse {
+    animation: edutrackKpiPulse 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .edutrack-nav-pill {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease;
+  }
+
+  .edutrack-nav-pill:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .edutrack-backdrop-in,
+  .edutrack-drawer-slide,
+  .edutrack-glass-sheen,
+  .edutrack-glass-sheen::before,
+  .edutrack-stagger-item,
+  .edutrack-kpi-pulse,
+  .edutrack-nav-pill {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  header,
+  aside,
+  [role="dialog"],
+  [aria-hidden="true"] {
+    display: none !important;
+  }
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+/* EduTrack Executive Tab Palette */
+@layer components {
+  .tab-accent-overview  { --tab-from: #4f46e5; --tab-to: #7c3aed; --tab-soft: rgba(79, 70, 229, 0.08); --tab-ring: rgba(79, 70, 229, 0.28); }
+  .tab-accent-courses   { --tab-from: #0284c7; --tab-to: #4f46e5; --tab-soft: rgba(2, 132, 199, 0.08); --tab-ring: rgba(2, 132, 199, 0.28); }
+  .tab-accent-calendar  { --tab-from: #d97706; --tab-to: #e11d48; --tab-soft: rgba(217, 119, 6, 0.08); --tab-ring: rgba(217, 119, 6, 0.28); }
+  .tab-accent-timetable { --tab-from: #059669; --tab-to: #0d9488; --tab-soft: rgba(5, 150, 105, 0.08); --tab-ring: rgba(5, 150, 105, 0.28); }
+  .tab-accent-attendance{ --tab-from: #16a34a; --tab-to: #0891b2; --tab-soft: rgba(22, 163, 74, 0.08); --tab-ring: rgba(22, 163, 74, 0.28); }
+  .tab-accent-exams     { --tab-from: #e11d48; --tab-to: #9333ea; --tab-soft: rgba(225, 29, 72, 0.08); --tab-ring: rgba(225, 29, 72, 0.28); }
+  .tab-accent-fees      { --tab-from: #ca8a04; --tab-to: #059669; --tab-soft: rgba(202, 138, 4, 0.08); --tab-ring: rgba(202, 138, 4, 0.28); }
+  .tab-accent-advisors  { --tab-from: #4338ca; --tab-to: #0f766e; --tab-soft: rgba(67, 56, 202, 0.08); --tab-ring: rgba(67, 56, 202, 0.28); }
+  .tab-accent-queries   { --tab-from: #7e22ce; --tab-to: #2563eb; --tab-soft: rgba(126, 34, 206, 0.08); --tab-ring: rgba(126, 34, 206, 0.28); }
+  .tab-accent-directory { --tab-from: #db2777; --tab-to: #0284c7; --tab-soft: rgba(219, 39, 119, 0.08); --tab-ring: rgba(219, 39, 119, 0.28); }
+
+  .edutrack-tab-title {
+    background-image: linear-gradient(90deg, var(--tab-from, #4f46e5), var(--tab-to, #7c3aed));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .edutrack-tab-pill {
+    background: linear-gradient(135deg, var(--tab-from, #4f46e5), var(--tab-to, #7c3aed));
+    color: #ffffff;
+    box-shadow: 0 8px 20px -8px var(--tab-ring, rgba(79, 70, 229, 0.45));
+  }
+
+  .edutrack-tab-wash {
+    background:
+      radial-gradient(circle at 12% 18%, var(--tab-soft, rgba(79, 70, 229, 0.1)), transparent 46%),
+      radial-gradient(circle at 88% 82%, var(--tab-soft, rgba(124, 58, 237, 0.1)), transparent 52%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.42));
+  }
+}
+
+/* EduTrack Dark Mode Glass */
+@layer components {
+  .dark .ios-glass-block {
+    background: linear-gradient(
+      135deg,
+      rgba(15, 23, 42, 0.72) 0%,
+      rgba(30, 41, 59, 0.54) 100%
+    );
+    border-color: rgba(148, 163, 184, 0.24);
+    box-shadow:
+      0 18px 40px -16px rgba(2, 6, 23, 0.65),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+  }
+
+  .dark .ios-glass-subtle {
+    background: rgba(15, 23, 42, 0.62);
+    border-color: rgba(148, 163, 184, 0.2);
+  }
+
+  .dark .edutrack-tab-wash {
+    background:
+      radial-gradient(circle at 12% 18%, var(--tab-soft, rgba(79, 70, 229, 0.22)), transparent 48%),
+      radial-gradient(circle at 88% 82%, var(--tab-soft, rgba(124, 58, 237, 0.2)), transparent 54%),
+      linear-gradient(135deg, rgba(2, 6, 23, 0.72), rgba(15, 23, 42, 0.64));
+  }
+
+  .dark .edutrack-glass-sheen::before {
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(148, 163, 184, 0.18) 50%,
+      rgba(255, 255, 255, 0) 80%
+    );
+  }
+}
+
+/* EduTrack Soft Grey Dark Mode Effects */
+@layer components {
+  .dark .edutrack-surface-grey {
+    background-color: #1c2029;
+    background-image:
+      radial-gradient(circle at 14% 12%, rgba(148, 163, 184, 0.14), transparent 44%),
+      radial-gradient(circle at 86% 24%, rgba(129, 140, 248, 0.11), transparent 48%),
+      linear-gradient(160deg, #1b1f28 0%, #242934 55%, #1e232d 100%);
+  }
+
+  .dark .ios-glass-block {
+    background: linear-gradient(
+      140deg,
+      rgba(55, 62, 77, 0.66) 0%,
+      rgba(38, 44, 56, 0.56) 100%
+    );
+    border-color: rgba(203, 213, 225, 0.24);
+    box-shadow:
+      0 18px 42px -18px rgba(10, 13, 20, 0.55),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .dark .ios-glass-subtle {
+    background: linear-gradient(
+      140deg,
+      rgba(51, 58, 72, 0.62) 0%,
+      rgba(36, 41, 52, 0.52) 100%
+    );
+    border-color: rgba(203, 213, 225, 0.19);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  }
+
+  .dark .edutrack-tab-wash {
+    background:
+      radial-gradient(circle at 14% 18%, var(--tab-soft, rgba(129, 140, 248, 0.18)), transparent 48%),
+      radial-gradient(circle at 86% 82%, var(--tab-soft, rgba(148, 163, 184, 0.16)), transparent 54%),
+      linear-gradient(135deg, rgba(33, 38, 49, 0.68), rgba(43, 49, 62, 0.62));
+  }
+
+  .dark .edutrack-glass-sheen::before {
+    background: linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0) 18%,
+      rgba(226, 232, 240, 0.22) 50%,
+      rgba(255, 255, 255, 0) 82%
+    );
+  }
+
+  .dark .edutrack-drawer-grey {
+    background: linear-gradient(
+      180deg,
+      rgba(38, 44, 56, 0.96) 0%,
+      rgba(29, 34, 44, 0.97) 100%
+    );
+    border-color: rgba(203, 213, 225, 0.18);
+    box-shadow:
+      20px 0 50px -18px rgba(10, 13, 20, 0.65),
+      inset -1px 0 0 0 rgba(255, 255, 255, 0.06);
+  }
+}

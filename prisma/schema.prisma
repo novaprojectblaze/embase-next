@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String                     @id @default(cuid())
+  name                String
+  email               String                     @unique
+  passwordHash        String
+  role                String                     @default("STUDENT")
+  department          String?
+  semester            Int?
+  isHostel            Boolean                    @default(false)
+  isGovernmentQuota Boolean @default(true)
+  isFirstGraduate   Boolean @default(false)
+  usesCollegeBus      Boolean                    @default(false)
+  hasArrears          Boolean                    @default(false)
+  arrearsNote         String?
+  phone               String?
+  address             String?
+  dateOfBirth         String?
+  guardianName        String?
+  codeId              String?
+  avatarUrl           String?
+  marksheet10Url      String?
+  marksheet11Url      String?
+  marksheet12Url      String?
+  tcUrl               String?
+  createdAt           DateTime                   @default(now())
+  enrollments         Enrollment[]
+  feeRecords          StudentFee[]
+  createdExams        Exam[]                     @relation("ExamCreator")
+  checkIns            FacultyCheckIn[]
+  sentQueries         QueryMessage[]             @relation("QuerySender")
+  receivedQueries     QueryMessage[]             @relation("QueryRecipient")
+  advisorAssignments  ClassAdvisorAssignment[]   @relation("FacultyAdvisorAssignments")
+}
+
+model AcademicCalendarEntry {
+  id            String   @id @default(cuid())
+  semester      Int
+  title         String
+  date          String
+  dayLabel      String
+  particulars   String
+  isWorkingDay  Boolean  @default(false)
+  workingDayNo  Int?
+  scanImageUrl  String?
+  createdAt     DateTime @default(now())
+
+  @@unique([semester, date])
+}
+
+model TimetableSlot {
+  id           String   @id @default(cuid())
+  department   String
+  semester     Int
+  dayOfWeek    String
+  periodNumber Int
+  slotType     String
+  courseCode   String?
+  courseTitle  String?
+  label        String
+  createdAt    DateTime @default(now())
+
+  @@unique([department, semester, dayOfWeek, periodNumber])
+}
+
+model PeriodAttendance {
+  id           String   @id @default(cuid())
+  enrollmentId String
+  date         String
+  periodNumber Int
+  status       String   @default("PRESENT")
+  markedById   String?
+  createdAt    DateTime @default(now())
+
+  @@unique([enrollmentId, date, periodNumber])
+}
+
+model ClassAdvisorAssignment {
+  id           String   @id @default(cuid())
+  department   String
+  academicYear Int
+  advisorId    String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  advisor      User     @relation("FacultyAdvisorAssignments", fields: [advisorId], references: [id], onDelete: Cascade)
+
+  @@unique([department, academicYear])
+}
+
+model StudentFee {
+  id           String   @id @default(cuid())
+  userId       String
+  semesterPair String
+  feeType      String
+  amount       Int
+  feeStatus    String   @default("Pending")
+  receiptUrl   String?
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, semesterPair, feeType])
+}
+
+model FacultyCheckIn {
+  id        String   @id @default(cuid())
+  userId    String
+  date      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}
+
+model Course {
+  id          String       @id @default(cuid())
+  code        String       @unique
+  title       String
+  credits     Int
+  term        String
+  department  String?
+  enrollments Enrollment[]
+  exams       Exam[]
+}
+
+model Enrollment {
+  id            String             @id @default(cuid())
+  userId        String
+  courseId      String
+  attendancePct Float              @default(100)
+  feeStatus     String             @default("Paid")
+  receiptUrl    String?
+  grade         String             @default("A")
+  user          User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course        Course             @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  records       AttendanceRecord[]
+  marks         ExamMark[]
+
+  @@unique([userId, courseId])
+}
+
+model ExamMark {
+  id            String     @id @default(cuid())
+  enrollmentId  String
+  examId        String?
+  examTitle     String
+  marksObtained Float
+  maxMarks      Float      @default(100)
+  passed        Boolean    @default(true)
+  recordedById  String?
+  createdAt     DateTime   @default(now())
+  enrollment    Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+}
+
+model AttendanceRecord {
+  id           String     @id @default(cuid())
+  enrollmentId String
+  date         String
+  status       String     @default("PRESENT")
+  markedById   String?
+  createdAt    DateTime   @default(now())
+  enrollment   Enrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+
+  @@unique([enrollmentId, date])
+}
+
+model Exam {
+  id          String   @id @default(cuid())
+  title       String
+  courseId    String
+  examDate    String
+  examTime    String
+  venue       String
+  maxMarks    Int      @default(100)
+  createdById String
+  createdAt   DateTime @default(now())
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  createdBy   User     @relation("ExamCreator", fields: [createdById], references: [id], onDelete: Cascade)
+}
+
+model QueryMessage {
+  id               String   @id @default(cuid())
+  senderId         String
+  subject          String
+  message          String
+  targetScope      String
+  targetDepartment String?
+  recipientId      String?
+  isRead           Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  sender           User     @relation("QuerySender", fields: [senderId], references: [id], onDelete: Cascade)
+  recipient        User?    @relation("QueryRecipient", fields: [recipientId], references: [id], onDelete: Cascade)
+}
