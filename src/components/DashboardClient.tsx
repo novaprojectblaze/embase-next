@@ -5,10 +5,10 @@ import { useRouter } from "next/navigation";
 import { LogoutButton } from "@/components/LogoutButton";
 import { EduTrackLogo } from "@/components/EduTrackLogo";
 import {
-import AdminAccountsManager from "@/components/AdminAccountsManager";
   buildDepartmentTimetable,
   resolveDepartmentCourses,
 } from "@/lib/department-curriculum";
+import AdminAccountsManager from "@/components/AdminAccountsManager";
 import {
   AIDS_FIRST_YEAR_TIMETABLE,
   AIDS_FIRST_YEAR_TIMETABLE_META,
