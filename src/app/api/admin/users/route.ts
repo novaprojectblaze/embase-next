@@ -71,7 +71,10 @@ export async function DELETE(req: NextRequest) {
       return NextResponse.json({ error: "Admin accounts cannot be deleted here." }, { status: 403 });
     }
 
-    await prisma.user.delete({ where: { id: userId } });
+    await prisma.$transaction(async (tx) => {
+
+        await tx.user.delete({ where: { id: targetId } });
+      });
 
     return NextResponse.json({ deleted: true, id: userId, email: target.email });
   } catch (err) {
